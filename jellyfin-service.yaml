@@ -16,3 +16,28 @@ spec:
   selector:
     app.kubernetes.io/name: jellyfin
     app.kubernetes.io/instance: jellyfin
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jellyfin-lb
+  namespace: jellyfin
+  labels:
+    app.kubernetes.io/name: jellyfin
+    app.kubernetes.io/instance: jellyfin
+  annotations:
+    metallb.universe.tf/address-pool: jellyfin-pool
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 8096
+      protocol: TCP
+      targetPort: http
+    - name: clientdiscovery
+      port: 7359
+      protocol: UDP
+      targetPort: 7359
+  selector:
+    app.kubernetes.io/name: jellyfin
+    app.kubernetes.io/instance: jellyfin
